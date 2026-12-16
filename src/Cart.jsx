@@ -4,8 +4,12 @@ import { useSelector, useDispatch } from "react-redux";
 import {
   removeFromCart,
   increaseQuantity,
-  decreaseQuantity
+  decreaseQuantity,
+  clearCart
 } from "./CartSlice";
+
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 import "./Cart.css";
 
@@ -17,23 +21,52 @@ function Cart() {
 
   const dispatch = useDispatch();
 
+  // Calculate Grand Total
   const grandTotal = cartItems.reduce(
-    (total, item) => total + item.price * item.quantity,
+    (total, item) => total + Number(item.price) * Number(item.quantity),
     0
   );
 
+  // Remove Single Item
+  const handleRemove = (id) => {
+    dispatch(removeFromCart(id));
+    toast.error("Item removed from cart!");
+  };
+
+  // Clear Entire Cart
+  const handleClearCart = () => {
+    dispatch(clearCart());
+    toast.success("Cart cleared successfully!");
+  };
+
   return (
+
     <div className="cart-container">
 
-      <h1>🛒 My Cart Details</h1>
+      <h1>🛒 My Shopping Cart</h1>
 
       {cartItems.length === 0 ? (
 
-        <h2>Your Cart is Empty!</h2>
+        <div className="empty-cart">
+          <h2>Your Cart is Empty!</h2>
+          <p>Add some fresh products to your cart.</p>
+        </div>
 
       ) : (
 
         <>
+
+          {/* Clear Cart Button */}
+          <div className="clear-cart-section">
+            <button
+              className="clear-cart-btn"
+              onClick={handleClearCart}
+            >
+              🗑️ Clear Cart
+            </button>
+          </div>
+
+          {/* Cart Products */}
           <div className="cart-products">
 
             {cartItems.map((item) => (
@@ -43,19 +76,20 @@ function Cart() {
                 <img
                   src={item.image}
                   alt={item.name}
-                  width="120"
                 />
 
                 <h3>{item.name}</h3>
 
-                <h3>Price: ₹{item.price}</h3>
+                <p>Price: ₹{item.price}</p>
 
+                {/* Quantity Controls */}
                 <div className="quantity-controls">
 
                   <button
                     onClick={() =>
                       dispatch(decreaseQuantity(item.id))
                     }
+                    disabled={item.quantity <= 1}
                   >
                     -
                   </button>
@@ -76,13 +110,12 @@ function Cart() {
                   Total: ₹{item.price * item.quantity}
                 </h3>
 
+                {/* Remove Item */}
                 <button
                   className="remove-btn"
-                  onClick={() =>
-                    dispatch(removeFromCart(item.id))
-                  }
+                  onClick={() => handleRemove(item.id)}
                 >
-                  Remove
+                  Remove Item
                 </button>
 
               </div>
@@ -91,14 +124,28 @@ function Cart() {
 
           </div>
 
+          {/* Grand Total */}
           <div className="cart-total">
 
-            <h2>Grand Total: ₹{grandTotal}</h2>
+            <h2>
+              Grand Total: ₹{grandTotal}
+            </h2>
+
+            <button className="checkout-btn">
+              Proceed to Checkout
+            </button>
 
           </div>
+
         </>
 
       )}
+
+      <ToastContainer
+        position="top-right"
+        autoClose={2000}
+        theme="colored"
+      />
 
     </div>
   );
