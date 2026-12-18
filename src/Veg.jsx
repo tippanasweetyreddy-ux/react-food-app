@@ -202,7 +202,7 @@ function Veg() {
                   e.target.src = "https://placehold.co/500x350?text=Image+Not+Available";
                 }}
               />
-              <span className="fresh-badge">Fresh</span>
+              
             </div>
 
             <div className="veg-details">

@@ -52,7 +52,7 @@ function NonVeg() {
 
             <div className="veg-image">
               <img src={item.image} alt={item.name} />
-              <span className="fresh-badge">Fresh</span>
+              
             </div>
 
             <div className="veg-details">

@@ -1,3 +1,4 @@
+
 import React from "react";
 import {
   BrowserRouter,
@@ -9,6 +10,7 @@ import {
 
 import Home from "./Home";
 import Veg from "./Veg";
+import Fruits from "./Fruits";
 import NonVeg from "./NonVeg";
 import AboutUs from "./Aboutus";
 import Cart from "./Cart";
@@ -46,6 +48,11 @@ function App() {
               <span>Veg</span>
             </Link>
 
+            <Link to="/fruits" className="nav-link">
+              <span className="nav-icon">🍎</span>
+              <span>Fruits</span>
+            </Link>
+
             <Link to="/nonveg" className="nav-link">
               <span className="nav-icon">🍗</span>
               <span>Non-Veg</span>
@@ -71,15 +78,22 @@ function App() {
         <main className="main-content">
 
           <Routes>
+
             <Route
               path="/"
               element={<Navigate to="/home" replace />}
             />
 
             <Route path="/home" element={<Home />} />
+
             <Route path="/veg" element={<Veg />} />
+
+            <Route path="/fruits" element={<Fruits />} />
+
             <Route path="/nonveg" element={<NonVeg />} />
+
             <Route path="/aboutus" element={<AboutUs />} />
+
             <Route path="/cart" element={<Cart />} />
 
           </Routes>
